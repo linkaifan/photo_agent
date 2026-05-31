@@ -1,0 +1,33 @@
+name: golden_hour
+display_name: 黄金时刻
+aliases:
+  - 黄金
+  - 黄金时刻
+  - 落日
+  - 日落
+  - golden
+description: 强暖调氛围，强化夕阳光线，适合海边、山景、街拍夕阳
+recipe:
+  global_adjust:
+    white_balance: { temp: 6200, tint: 8 }
+    exposure: 0.05
+    contrast: 8
+    highlights: -20
+    shadows: 15
+    whites: -8
+    blacks: 0
+    clarity: 8
+    vibrance: 12
+    saturation: 0
+  hsl:
+    red:    { hue: 0,  sat: 5,   lum: 0 }
+    orange: { hue: -3, sat: 10,  lum: 8 }
+    yellow: { hue: -5, sat: 8,   lum: 5 }
+    green:  { hue: -5, sat: -10, lum: 0 }
+    aqua:   { hue: 0,  sat: -5,  lum: -3 }
+    blue:   { hue: 0,  sat: 5,   lum: -5 }
+  style:
+    lut: null
+    lut_strength: 0.0
+    grain: { amount: 5, size: 25 }
+    vignette: -10

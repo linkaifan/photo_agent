@@ -1,0 +1,32 @@
+name: japanese_film
+display_name: 日系胶片感
+aliases:
+  - 日系
+  - 日系胶片
+  - 日系清新
+  - kodak portra
+  - portra
+description: 暖调胶片质感，肤色通透，颗粒柔和，常用于人像与生活记录
+recipe:
+  global_adjust:
+    white_balance: { temp: 5800, tint: 6 }
+    exposure: -0.10
+    contrast: -8
+    highlights: -25
+    shadows: 18
+    whites: -10
+    blacks: 5
+    clarity: -5
+    vibrance: 8
+    saturation: -5
+  hsl:
+    red:    { hue: 5,  sat: -8,  lum: -5 }
+    orange: { hue: 0,  sat: -10, lum: 12 }
+    yellow: { hue: -5, sat: -15, lum: 8 }
+    green:  { hue: 0,  sat: -10, lum: 5 }
+    blue:   { hue: -5, sat: 5,   lum: -5 }
+  style:
+    lut: null
+    lut_strength: 0.0
+    grain: { amount: 12, size: 25 }
+    vignette: -8

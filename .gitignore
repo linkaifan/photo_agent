@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# uv
+.uv/
+
+# Test / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Env
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Output
+output/
+*.log
+
+# 保留示例图，但忽略其他大图
+*.ARW
+*.NEF
+*.CR3
+
+# WebUI（前端构建产物 / 依赖）
+webui/node_modules/
+webui/dist/
+src/photo_agent/webui/static/assets/
+src/photo_agent/webui/static/index.html

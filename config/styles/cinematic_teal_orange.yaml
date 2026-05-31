@@ -1,0 +1,33 @@
+name: cinematic_teal_orange
+display_name: 电影感冷青暖橙
+aliases:
+  - 电影感
+  - 电影
+  - cinematic
+  - teal orange
+  - 冷青调
+description: 阴影偏冷青、高光偏暖橙的好莱坞电影色，适合街拍、人像氛围
+recipe:
+  global_adjust:
+    white_balance: { temp: 5200, tint: -3 }
+    exposure: -0.05
+    contrast: 12
+    highlights: -15
+    shadows: -10
+    whites: -5
+    blacks: -8
+    clarity: 8
+    vibrance: 5
+    saturation: -8
+  hsl:
+    red:    { hue: -3, sat: 8,   lum: 0 }
+    orange: { hue: -2, sat: 12,  lum: 5 }
+    yellow: { hue: 5,  sat: -20, lum: -5 }
+    green:  { hue: -10, sat: -15, lum: -5 }
+    aqua:   { hue: 5,  sat: 15,  lum: -5 }
+    blue:   { hue: 0,  sat: 20,  lum: -10 }
+  style:
+    lut: null
+    lut_strength: 0.0
+    grain: { amount: 8, size: 30 }
+    vignette: -15

@@ -1,0 +1,33 @@
+name: black_white_doc
+display_name: 黑白纪实
+aliases:
+  - 黑白
+  - 纪实
+  - 黑白纪实
+  - bw
+  - mono
+description: 高反差黑白，保留中间调层次，颗粒明显，适合街拍纪实
+recipe:
+  global_adjust:
+    white_balance: { temp: 5500, tint: 0 }
+    exposure: 0.0
+    contrast: 10
+    highlights: -15
+    shadows: 18
+    whites: 0
+    blacks: 0
+    clarity: 8
+    vibrance: 0
+    saturation: -100
+  hsl:
+    # 黑白下 HSL 实际通过 saturation=-100 抹平；保留通道明度可微调灰度
+    red:    { hue: 0, sat: 0, lum: -5 }
+    orange: { hue: 0, sat: 0, lum: 0 }
+    yellow: { hue: 0, sat: 0, lum: 5 }
+    green:  { hue: 0, sat: 0, lum: -5 }
+    blue:   { hue: 0, sat: 0, lum: -10 }
+  style:
+    lut: null
+    lut_strength: 0.0
+    grain: { amount: 25, size: 35 }
+    vignette: -12

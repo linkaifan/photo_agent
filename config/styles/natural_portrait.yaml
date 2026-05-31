@@ -1,0 +1,31 @@
+name: natural_portrait
+display_name: 自然人像
+aliases:
+  - 自然
+  - 人像
+  - 自然人像
+  - natural
+description: 轻度优化的真实色彩，肤色舒服，不夸张，证件照/客片首选
+recipe:
+  global_adjust:
+    white_balance: { temp: 5600, tint: 4 }
+    exposure: 0.0
+    contrast: 5
+    highlights: -15
+    shadows: 12
+    whites: -5
+    blacks: 0
+    clarity: 5
+    vibrance: 8
+    saturation: 0
+  hsl:
+    red:    { hue: 2,  sat: -5, lum: -3 }
+    orange: { hue: 0,  sat: -5, lum: 8 }
+    yellow: { hue: 0,  sat: -8, lum: 3 }
+    green:  { hue: 0,  sat: -3, lum: 0 }
+    blue:   { hue: 0,  sat: 5,  lum: -3 }
+  style:
+    lut: null
+    lut_strength: 0.0
+    grain: { amount: 0, size: 25 }
+    vignette: 0
