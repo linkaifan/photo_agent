@@ -14,9 +14,6 @@ build/
 venv/
 env/
 
-# uv
-.uv/
-
 # Test / Coverage
 .pytest_cache/
 .coverage
@@ -38,6 +35,10 @@ Thumbs.db
 # Output
 output/
 *.log
+
+# 视觉模型权重（用户手动下载，见 weights/README.md）
+weights/
+!weights/README.md
 
 # 保留示例图，但忽略其他大图
 *.ARW

@@ -1,0 +1,58 @@
+# Photo Agent · conda 一键建环境
+#
+# 用法：
+#   conda env create -f environment.yml
+#   conda activate photo-agent
+#   pip install -e .
+#
+# 说明：
+#   - PyTorch 走 cu121 wheel（驱动 550.54.15 / CUDA Runtime 12.4，向下兼容 cu121）
+#   - 视觉模型相关包（torch / onnxruntime-gpu / insightface）放 pip 段，便于精确锁版本
+#   - 项目本体走 pip install -e .（在 conda 激活后单独执行）
+#
+name: photo-agent
+
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+
+  # —— 项目运行时依赖（与 pyproject.toml 保持一致）——
+  - numpy>=1.26
+  - opencv>=4.9               # conda 上叫 opencv（pip 上叫 opencv-python）
+  - pillow>=10.2
+  - pyyaml>=6.0
+  - pydantic>=2.6
+  - pydantic-settings>=2.2
+  - typer>=0.12
+  - rich>=13.7
+  - jinja2>=3.1
+  - scipy>=1.11
+  - fastapi>=0.110
+  - uvicorn>=0.27
+  - python-multipart>=0.0.9
+
+  # —— 开发依赖 ——
+  - pytest>=9.0
+  - pytest-cov>=7.1
+
+  # —— pip 段：CUDA wheel 与视觉模型相关 ——
+  - pip>=24.0
+  - pip:
+      # OpenAI / SSE / json 修复（conda 没收录或版本滞后）
+      - openai>=1.30
+      - sse-starlette>=2.0
+      - json-repair>=0.30
+
+      # PyTorch · CUDA 12.1
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.3.1
+      - torchvision==0.18.1
+
+      # 推理 / 模型
+      - onnxruntime-gpu==1.18.1
+      - insightface==0.7.3

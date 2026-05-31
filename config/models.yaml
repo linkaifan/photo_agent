@@ -1,0 +1,26 @@
+# Photo Agent · 视觉模型层配置
+#
+# 作用：声明每个能力使用哪个实现。换/加模型只改这一文件。
+# 业务侧通过 PerceptionEngine.from_config(...) 读取本文件。
+#
+# 字段说明：
+#   - 能力字段（face_detector / face_parser / ...）：写已注册的实现名，'none' 表示禁用
+#   - device:               auto | cuda | cpu
+#   - gpu_memory_min_gb:    显存低于该阈值时自动降级 CPU
+#   - warmup_on_start:      启动时是否预加载所有模型（默认 false，按需加载更省显存）
+#   - weights_root:         权重根目录（相对项目根）
+
+# —— 能力声明 ——
+face_detector: insightface       # 已实装 / 可选: insightface | none
+face_parser:   none              # PR1 未实装 / 未来: bisenet | color | none
+matter:        none              # PR1 未实装 / 未来: modnet | birefnet | none
+segmenter:     none              # PR1 未实装 / 未来: sam2 | mobilesam | none
+denoiser:      none              # PR1 未实装 / 未来: scunet | none
+upscaler:      none              # PR1 未实装 / 未来: realesrgan | swinir | none
+aesthetic:     none              # PR1 未实装 / 未来: laion_v2 | none
+
+# —— 全局开关 ——
+device: auto
+gpu_memory_min_gb: 1.5
+warmup_on_start: false
+weights_root: weights

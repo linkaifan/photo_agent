@@ -7,6 +7,9 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "fanslin" }]
 
+# 注：完整环境（含 PyTorch CUDA / onnxruntime-gpu / insightface）通过
+#     `conda env create -f environment.yml` 建立；
+# 本文件仅用于 `pip install -e .` 安装项目源码本体。
 dependencies = [
   "numpy>=1.26",
   "opencv-python>=4.9",
@@ -28,8 +31,16 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-  "pytest>=8.0",
-  "pytest-cov>=4.1",
+  "pytest>=9.0",
+  "pytest-cov>=7.1",
+]
+
+# 视觉模型层附加依赖（推荐用 conda 安装，此处仅作 pip 兜底）
+perception = [
+  "torch>=2.3",
+  "torchvision>=0.18",
+  "onnxruntime-gpu>=1.18",
+  "insightface>=0.7.3",
 ]
 
 [project.scripts]
@@ -45,9 +56,3 @@ packages = ["src/photo_agent"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-
-[dependency-groups]
-dev = [
-    "pytest>=9.0.3",
-    "pytest-cov>=7.1.0",
-]
